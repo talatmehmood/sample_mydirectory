@@ -1,0 +1,13 @@
+$accessToken = "YOUR_ACCESS_TOKEN"
+$sharedLinkUrl = "https://www.dropbox.com"
+$outputFile = "C:\Temp\DownloadedFile.ext"
+
+$headers = @{
+    "Authorization" = "Bearer $accessToken"
+    "Dropbox-API-Arg" = "{`"url`": `"$sharedLinkUrl`"}"
+}
+
+Invoke-RestMethod -Method Post `
+    -Uri "https://content.dropboxapi.com/2/sharing/get_shared_link_file" `
+    -Headers $headers `
+    -OutFile $outputFile
